@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<!-- CHO PHÉP renderer.js CHẠY -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self';">
+
+<title>CINO Task Board</title>
+
+<style>
+* { box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #808080;
+  color: #333;
+}
+
+#addTask {
+  padding: 10px 18px;
+  background: #4b7bec;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  transition: 0.2s;
+}
+
+#addTask:hover { background: #3867d6; }
+
+#board {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.column {
+  min-width: 195px;
+  background: #ffffffd0;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  border: 1px solid #f0f0f0;
+  transition: 0.2s;
+}
+
+.column:before {
+  content: attr(data-col);
+  display: block;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.column:hover { transform: translateY(-2px); }
+
+.card {
+  background: #ffffff;
+  padding: 6px 8px;              /* GIẢM từ 12px → 6px */
+  margin: 6px 0;                 /* GIẢM từ 10px → 6px */
+  border-radius: 8px;            /* nhỏ hơn chút */
+  border: 1px solid #e1e1e1;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+  cursor: grab;
+  transition: 0.15s;
+  font-size: 13px;               /* GIẢM size tổng thể */
+  line-height: 1.25;             /* thu nhỏ khoảng cách dòng */
+}
+
+.card:hover { transform: scale(1.015); }
+
+.card b {
+  font-size: 15px;               /* tên dâu rể vẫn nổi bật */
+  color: #2c3e50;
+}
+
+.card button {
+  margin-top: 6px;               /* GIẢM khoảng cách */
+  margin-right: 4px;
+  padding: 4px 8px;              /* GIẢM từ 6x12 → 4x8 */
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;               /* nhỏ lại */
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.card .xem {
+  background: #20bf6b;
+  color: #fff;
+}
+
+</style>
+
+</head>
+
+<body>
+<button id="addTask">Thêm công việc</button>
+
+<div id="board">
+  <div class="column" data-col="todo">Công việc cần làm</div>
+  <div class="column" data-col="blend">Đã blend màu</div>
+  <div class="column" data-col="doing">Đang thực hiện</div>
+  <div class="column" data-col="fix">Sửa lại</div>
+  <div class="column" data-col="done">Hoàn thiện</div>
+  <div class="column" data-col="print">Đã gửi in</div>
+  <div class="column" data-col="video">Làm video</div>
+  <div class="column" data-col="online">Làm thiệp online</div>
+  <div class="column" data-col="finish">Hoàn tất</div>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
